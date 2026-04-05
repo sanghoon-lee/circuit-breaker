@@ -106,10 +106,10 @@ curl -X POST "http://localhost:8080/payments/toggle?enabled=false"
 
 ### 5. 실패 상황 테스트
 ```bash
-curl -X POST http://localhost:8080/orders/2001/pay
-curl -X POST http://localhost:8080/orders/2002/pay
-curl -X POST http://localhost:8080/orders/2003/pay
-curl -X POST http://localhost:8080/orders/2004/pay
+curl -X POST "http://localhost:8080/orders/2001/pay"
+curl -X POST "http://localhost:8080/orders/2002/pay"
+curl -X POST "http://localhost:8080/orders/2003/pay"
+curl -X POST "http://localhost:8080/orders/2004/pay"
 ```
 **확인 포인트**
 * Retry로 인해 동일 요청이 여러 번 호출되는지 확인
