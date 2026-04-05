@@ -91,25 +91,25 @@ curl http://localhost:8080/payments/status
 
 ### 2.정상 상태로 설정
 ```bash
-curl -X POST "http://localhost:8080/payments/toggle?enabled=true"
+curl -X POST http://localhost:8080/payments/toggle?enabled=true
 ```
 
 ### 3. 정상 호출
 ```bash
-curl -X POST "http://localhost:8080/orders/{order id}/pay"
+curl -X POST http://localhost:8080/orders/{order id}/pay
 ```
 
 ### 4. 장애 상태로 전환
 ```bash
-curl -X POST "http://localhost:8080/payments/toggle?enabled=false"
+curl -X POST http://localhost:8080/payments/toggle?enabled=false
 ```   
 
 ### 5. 실패 상황 테스트
 ```bash
-curl -X POST "http://localhost:8080/orders/2001/pay"
-curl -X POST "http://localhost:8080/orders/2002/pay"
-curl -X POST "http://localhost:8080/orders/2003/pay"
-curl -X POST "http://localhost:8080/orders/2004/pay"
+curl -X POST http://localhost:8080/orders/2001/pay
+curl -X POST http://localhost:8080/orders/2002/pay
+curl -X POST http://localhost:8080/orders/2003/pay
+curl -X POST http://localhost:8080/orders/2004/pay
 ```
 **확인 포인트**
 * Retry로 인해 동일 요청이 여러 번 호출되는지 확인
@@ -118,7 +118,7 @@ curl -X POST "http://localhost:8080/orders/2004/pay"
 
 ### 6. 복구 테스트
 ```bash
-curl -X POST "http://localhost:8080/payments/toggle?enabled=true"
+curl -X POST http://localhost:8080/payments/toggle?enabled=true
 ```
 → 일정 시간(waitDurationInOpenState) 이후
 ```bash
